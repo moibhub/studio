@@ -52,3 +52,39 @@ All architectural decisions are documented in:
   ├── index.tsx          # Entry point
   ├── router.tsx         # Routing configuration
   └── /config/           # Environment and app configuration
+
+---
+
+## 🧰 Tech Stack
+
+This project is built using modern and performance-focused technologies:
+
+### ⚙️ Core
+- **Bun** – Fast JavaScript runtime and package manager
+- **React** – UI library for building component-based interfaces
+- **TypeScript** – Static typing for better maintainability and scalability
+
+### 🎨 Styling
+- **Tailwind CSS** – Utility-first CSS framework for rapid UI development
+
+### 🔀 Routing
+- **React Router** – Client-side routing and navigation
+
+### 🎯 UI & Icons
+- **Lucide React** – Modern and clean icon system
+
+### 🧠 State Management (Flexible Choice)
+- Zustand (lightweight state management)
+
+### 🌐 API & Services
+- Fetch API / Axios (depending on need)
+- Custom service layer abstraction (`/services`)
+
+### 🧪 Future / Optional Enhancements (on need basis)
+- React Query / TanStack Query (server state management)
+- Zod (schema validation)
+- ESLint + Prettier (code quality & formatting)
+- Vitest / Jest (unit testing)
+- Playwright / Cypress (E2E testing)
+
+--- 
