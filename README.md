@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# ModtherHub Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, scalable, and maintainable **ModtherHub Studio** built with a clean architecture designed for long-term growth, extensibility, and professional software engineering practices.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 Project Overview
 
-## React Compiler
+This project represents my personal portfolio as a software engineer. It is built with a **modular, feature-based architecture** that ensures:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- High scalability
+- Easy maintenance
+- Clear separation of concerns
+- Future extensibility
+- Production-level structure
 
-## Expanding the ESLint configuration
+The goal of this project is not only to showcase my work but also to demonstrate **engineering quality, clean architecture, and system design thinking**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧱 Architecture Philosophy
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+This project follows a **feature-first scalable architecture** combined with layered separation:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Separation of UI, logic, services, and state
+- Reusable components and hooks
+- Feature isolation for scalability
+- Maintainable and testable structure
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+All architectural decisions are documented in:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+📄 `SystemDesign.md`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 📁 Project Structure
+
+```bash
+/src
+  ├── /assets/           # Static assets (images, fonts, etc.)
+  ├── /components/       # Reusable UI components
+  ├── /features/         # Feature-specific logic and UI modules
+  ├── /hooks/            # Custom React hooks
+  ├── /layouts/          # Layout components (Header, Footer, Sidebar, etc.)
+  ├── /pages/            # Application pages (routes)
+  ├── /services/         # API layer and external integrations
+  ├── /store/            # State management (Redux / Zustand / Context API)
+  ├── /styles/           # Global and shared styles
+  ├── /types/            # TypeScript type definitions
+  ├── /utils/            # Utility functions and helpers
+  ├── app.tsx            # Root application component
+  ├── index.tsx          # Entry point
+  ├── router.tsx         # Routing configuration
+  └── /config/           # Environment and app configuration
