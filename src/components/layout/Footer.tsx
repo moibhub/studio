@@ -30,15 +30,23 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-border bg-background pt-16 pb-8">
       <div className="container mx-auto max-w-6xl px-4 md:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-16">
-
-          {/* Brand & Bio */}
-          <div className="md:col-span-1">
+        
+        {/* Top Logo Section */}
+        <div className="mb-6">
+          <a href="/" className="inline-flex items-center">
             <img
               src="/logo-Black.png"
               alt="LOGO"
-              className="h-10 w-auto object-contain mb-6"
+              className="h-8 w-auto object-contain dark:invert"
             />
+          </a>
+        </div>
+
+        {/* Links Table (Grid) */}
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-4 lg:gap-16">
+          
+          {/* Bio & Socials */}
+          <div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">
               Crafting premium, enterprise-grade web applications with a focus on sophisticated design,
               scalable architecture, and exceptional user experience.
@@ -62,10 +70,10 @@ export const Footer: React.FC = () => {
 
           {/* Links Sections */}
           <div>
-            <h3 className="font-sans text-sm font-semibold text-foreground uppercase tracking-wider mb-6">
+            <h3 className="font-sans text-sm font-semibold text-foreground mb-2">
               Projects
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {FOOTER_LINKS.projects.map((link) => (
                 <li key={link.name}>
                   <a href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -77,10 +85,10 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="font-sans text-sm font-semibold text-foreground uppercase tracking-wider mb-6">
+            <h3 className="font-sans text-sm font-semibold text-foreground mb-2">
               Services
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {FOOTER_LINKS.services.map((link) => (
                 <li key={link.name}>
                   <a href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -92,10 +100,10 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="font-sans text-sm font-semibold text-foreground uppercase tracking-wider mb-6">
+            <h3 className="font-sans text-sm font-semibold text-foreground mb-2">
               Resources
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {FOOTER_LINKS.resources.map((link) => (
                 <li key={link.name}>
                   <a href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -109,11 +117,11 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 flex flex-col items-center justify-between border-t border-border pt-8 sm:flex-row gap-4">
+        <div className="mt-16 flex flex-col items-center justify-between border-t border-border pt-4 sm:flex-row gap-4">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Modther Abdalhag. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex gap-6 flex-wrap justify-center">
             <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Privacy Policy
             </a>
