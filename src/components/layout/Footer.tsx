@@ -117,7 +117,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 flex flex-col items-center justify-between border-t border-border pt-4 sm:flex-row gap-4">
+        <div className="mt-8 flex flex-col items-center justify-between border-t border-border pt-4 sm:flex-row gap-4">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Modther Abdalhag. All rights reserved.
           </p>
