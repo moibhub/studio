@@ -1,5 +1,6 @@
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
+import { Theme } from './features/Theme'
 
 function App() {
 
@@ -7,6 +8,7 @@ function App() {
     <div className="flex min-h-screen flex-col font-sans">
       <Navbar />
 
+      <Theme />
 
       <Footer />
     </div>
