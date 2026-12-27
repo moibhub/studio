@@ -1,0 +1,342 @@
+/* The Inventory page: one slat is one unit. */
+.blue {
+  background: var(--electric);
+}
+.blue .three p {
+  color: #fff;
+}
+.blue .three {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.stock-io {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px clamp(40px, 6vw, 110px);
+  margin-top: clamp(40px, 5vw, 80px);
+}
+@media (min-width: 1240px) {
+  .stock-io {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+  .stock-io .said {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 24px;
+}
+.pill {
+  --o: 25px;
+  min-height: 44px;
+  padding: 0 calc(var(--o) + 4px);
+  border: 0;
+  background: rgba(157, 213, 250, 0.16);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(var(--o) 0, 100% 0, calc(100% - var(--o)) 100%, 0 100%);
+  transition:
+    background 0.25s,
+    color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .pill:hover {
+    background: var(--ice);
+    color: var(--ink);
+  }
+}
+.pill:active,
+.pill:focus-visible {
+  background: var(--ice);
+  color: var(--ink);
+}
+.pill[aria-disabled="true"] {
+  opacity: 0.5;
+}
+.its {
+  border-top: 1px solid var(--line-d);
+}
+.it {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "nm q" "sl sl" "bt bt" "hi hi";
+  gap: 12px 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-d);
+}
+.nm {
+  grid-area: nm;
+  display: grid;
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+button.nm {
+  min-height: 48px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nm b {
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.nm small {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--soft-d);
+}
+@media (hover: hover) {
+  button.nm:hover b {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+}
+.q {
+  grid-area: q;
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  min-width: 1.7ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sl {
+  grid-area: sl;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s, 7px) * 0.4);
+  height: 44px;
+  padding: 0 14px;
+}
+.sl i {
+  flex: none;
+  width: calc(var(--s, 7px) * 0.6);
+  height: 100%;
+  background: linear-gradient(var(--sky), var(--electric));
+  transform: skewX(-30deg);
+}
+.low .sl i {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ice);
+}
+.low .q {
+  color: var(--ice);
+}
+.low .nm small::after {
+  content: "Running low";
+  display: block;
+  font-weight: 600;
+  color: var(--ice);
+}
+.it.zero .nm small::after {
+  content: "Sold out";
+}
+.it.denied .nm small::after {
+  content: "Refused: none left to sell";
+  color: #fff;
+}
+.sl em {
+  font-style: normal;
+  font-weight: 600;
+  margin-left: 10px;
+}
+.bt {
+  grid-area: bt;
+  display: flex;
+  gap: 4px;
+  margin-left: -2px;
+}
+.hist {
+  grid-area: hi;
+  display: grid;
+  gap: 6px;
+  padding: 14px 0 4px;
+}
+.hist li {
+  display: grid;
+  grid-template-columns: 6.6em minmax(0, 1fr) auto;
+  gap: 14px;
+  font-size: 1.05rem;
+}
+.hist b {
+  font-weight: 600;
+}
+.hist time,
+.hist span {
+  color: var(--soft-d);
+}
+.hist .rm {
+  display: block;
+}
+.hist button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ice);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+@media (min-width: 720px) {
+  .it {
+    grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr) auto auto;
+    grid-template-areas: "nm sl q bt" "hi hi hi hi";
+    gap: 0 24px;
+    padding: 16px 0;
+  }
+}
+@media (min-width: 1560px) {
+  .it {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) auto auto;
+  }
+}
+.opts b {
+  margin-left: 0.5em;
+}
+.none {
+  padding: 28px 0;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+.sl .out {
+  opacity: 0;
+}
+.motion .sl .new {
+  animation: s-in 0.5s var(--glide) calc(var(--i, 0) * 45ms) backwards;
+}
+@keyframes s-in {
+  from {
+    transform: translate(-22px, 38px) skewX(-30deg);
+    opacity: 0;
+  }
+}
+.motion .sl .out {
+  animation: s-out 0.42s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+@keyframes s-out {
+  to {
+    transform: translate(30px, -52px) skewX(-30deg);
+    opacity: 0;
+  }
+}
+.motion .it.born {
+  animation: s-born 0.7s var(--glide);
+}
+@keyframes s-born {
+  from {
+    transform: translate(-22px, 38px);
+    opacity: 0;
+  }
+}
+#addForm {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px 16px;
+  padding: 4px 0 32px;
+}
+#addForm label {
+  grid-column: span 3;
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+#addForm .wide {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+#addForm input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid rgba(157, 213, 250, 0.6);
+  border-radius: 0;
+  background: #06123f;
+  color: #fff;
+  font-size: 1.0625rem;
+}
+@media (min-width: 720px) {
+  #addForm label {
+    grid-column: span 2;
+  }
+}
+.stock .answer {
+  min-height: 0;
+}
+.stock .verdict {
+  font-size: clamp(3rem, 5vw, 5rem);
+}
+.stock .code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 12.4em;
+}
+.real {
+  flex-wrap: wrap;
+  padding: 20px 0;
+  border-block: 1px solid var(--line-d);
+}
+.real > span {
+  flex: 1 1 14em;
+}
+.real small {
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.load {
+  flex: 1 0 100%;
+  height: 14px;
+  overflow: hidden;
+  background: rgba(157, 213, 250, 0.16);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.load i {
+  display: block;
+  height: 100%;
+  background: var(--sky);
+  transform-origin: 0 0;
+  transform: scaleX(var(--k, 0));
+  transition: transform 0.3s linear;
+}
+.stock .said .cta {
+  margin-top: 0;
+  align-content: start;
+  align-items: start;
+}
+@media (max-width: 1239px) {
+  .stock .code {
+    min-height: 0;
+  }
+  .stock-io {
+    gap: 40px;
+  }
+}
+@media (min-width: 720px) and (max-width: 1239px) {
+  .stock-io .said {
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+  }
+  .stock .code {
+    min-height: 11.2em;
+  }
+}

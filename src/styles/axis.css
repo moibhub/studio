@@ -1,0 +1,300 @@
+/* ==========================================================================
+   AXIS: the motion identity of Modther Abdalhag.
+   Everything moves along one line, 60 degrees, lower left to upper right.
+   Motion answers the person: a scroll, a pointer, a press, an arrival.
+   Base styles are the FINAL state: animations only describe the way in, so a
+   failed script, or a request for reduced motion, still gives a whole page.
+   ========================================================================== */
+@property --c {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+:root {
+  --navy: #00041c;
+  --royal: #001b7f;
+  --electric: #0045d5;
+  --sky: #349dff;
+  --ice: #9dd5fa;
+  --ink: #00072c;
+  --mist: #e4ebf5;
+  --paper: #f5f5f5;
+  --slash-a: #0532ab;
+  --slash-b: #116af8;
+  --field:
+    radial-gradient(
+      52% 62% at 100% 0%,
+      rgba(228, 235, 245, 0.95) 0%,
+      rgba(120, 175, 255, 0.55) 22%,
+      rgba(17, 105, 248, 0) 62%
+    ),
+    linear-gradient(to top right, #010210 0%, #031b6b 26%, #052c98 48%, #0a48d8 74%, #1169fb 100%);
+
+  --tan30: 0.57735; /* horizontal run per unit of height at 60° */
+  --t-press: 160ms;
+  --t-state: 360ms;
+  --t-move: 640ms;
+  --t-plane: 900ms;
+  --step: 90ms;
+  --e-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --e-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --e-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --font: "Outfit", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* 1. DRAW: an outline traces itself. Needs pathLength="1" on the path. */
+.ax-draw path {
+  stroke-dasharray: 1;
+  animation: ax-draw var(--dur, 1400ms) var(--e-draw) var(--delay, 0ms) backwards;
+}
+@keyframes ax-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+/* 1b. TRACE: draws, then hands over to the solid shape. */
+.ax-trace {
+  opacity: 0;
+  stroke-dasharray: 1;
+  animation: ax-trace var(--dur, 1500ms) var(--e-draw) var(--delay, 0ms) both;
+}
+@keyframes ax-trace {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* 2. RIDE: slides up the 60° axis and slows to a stop. --d is the distance. */
+.ax-ride {
+  animation: ax-ride var(--dur, var(--t-move)) var(--e-out) var(--delay, 0ms) backwards;
+}
+@keyframes ax-ride {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--d, 120px) * -0.5), calc(var(--d, 120px) * 0.866));
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+/* 3. CUT: a 60° blade uncovers the element. --h is its height. */
+.ax-cut {
+  --o: calc(var(--h, 1em) * var(--tan30));
+  clip-path: polygon(
+    0 0,
+    calc(var(--c) * (100% + var(--o))) 0,
+    calc(var(--c) * (100% + var(--o)) - var(--o)) 100%,
+    0 100%
+  );
+  animation: ax-cut var(--dur, var(--t-move)) var(--e-inout) calc(var(--delay, 0ms) + var(--i, 0) * var(--step))
+    backwards;
+}
+@keyframes ax-cut {
+  from {
+    --c: 0;
+  }
+  to {
+    --c: 1;
+  }
+}
+.ax-cut.is-done {
+  clip-path: none;
+  animation: none;
+}
+
+/* 4. OPEN: the slash is a door. Scrolling the home page walks through it. */
+.ax-slash {
+  display: inline-block;
+  flex: none;
+  position: relative;
+  width: 0.36em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+.ax-slash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: skewX(-30deg);
+  transition: transform var(--t-state) var(--e-out);
+}
+
+/* 5. REST: every scene ends still, and complete. */
+
+.ax-mono {
+  font: 500 0.75rem/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Buttons: a blade of Ice crosses under the pointer, or under a press. */
+.ax-btn {
+  --bg: #fff;
+  --fg: var(--ink);
+  --edge: transparent;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 52px;
+  padding: 0 1.5em 0 1.25em;
+  font: 600 1rem/1 var(--font);
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ax-btn.is-ghost {
+  --bg: transparent;
+  --fg: #fff;
+  --edge: rgba(157, 213, 250, 0.6);
+}
+.ax-btn.is-blue {
+  --bg: var(--electric);
+  --fg: #fff;
+}
+.ax-btn {
+  transition: color 200ms 80ms;
+}
+.ax-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--ice);
+  --c: 0;
+  --o: calc(54px * var(--tan30));
+  transition: --c 420ms var(--e-inout);
+  clip-path: polygon(
+    0 0,
+    calc(var(--c) * (100% + var(--o))) 0,
+    calc(var(--c) * (100% + var(--o)) - var(--o)) 100%,
+    0 100%
+  );
+}
+@media (hover: hover) {
+  .ax-btn:hover {
+    color: var(--ink);
+  }
+  .ax-btn:hover::after {
+    --c: 1;
+  }
+  .ax-btn:hover .ax-slash::before {
+    transform: translate(0.18em, -0.31em) skewX(-30deg);
+  }
+}
+.ax-btn:active {
+  color: var(--ink);
+}
+.ax-btn:active::after {
+  --c: 1;
+}
+
+/* Toggle: the slash slides across. */
+.ax-toggle {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--sky);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ax-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.ax-toggle i {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 9px;
+  width: 11px;
+  background: #fff;
+  transform: skewX(-30deg);
+  transition:
+    left var(--t-state) var(--e-inout),
+    transform var(--t-state) var(--e-inout);
+}
+.ax-toggle[aria-checked="true"] {
+  background: var(--electric);
+}
+.ax-toggle[aria-checked="true"] i {
+  left: 42px;
+}
+.ax-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Page change: a 60° blade crosses the screen, Electric Blue leading by 90 ms, and
+   the next page is behind it. Browsers without view transitions simply navigate. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition {
+    background: var(--electric);
+  }
+  ::view-transition-group(root) {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    --o: calc(100vh * 0.57735);
+  }
+  ::view-transition-old(root) {
+    clip-path: polygon(
+      calc(var(--c) * (100% + var(--o))) 0,
+      calc(100% + var(--o)) 0,
+      calc(100% + var(--o)) 100%,
+      calc(var(--c) * (100% + var(--o)) - var(--o)) 100%
+    );
+    animation: ax-cut var(--t-move) var(--e-inout) both;
+  }
+  ::view-transition-new(root) {
+    clip-path: polygon(
+      0 0,
+      calc(var(--c) * (100% + var(--o))) 0,
+      calc(var(--c) * (100% + var(--o)) - var(--o)) 100%,
+      0 100%
+    );
+    animation: ax-cut var(--t-move) var(--e-inout) var(--step) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ax-cut {
+    clip-path: none;
+  }
+}
