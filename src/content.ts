@@ -7,7 +7,7 @@ import type { Content } from "./lib/types.ts";
 
 const content: Content = {
   site: {
-    url: "https://moibhub.github.io/studio/", // your public address, with the last slash
+    url: "//moibhub.com/", // your public address, with the last slash
     title: "Modther Abdalhag",
     description:
       "Modther Abdalhag is a software developer working with Go, PostgreSQL and React. Case studies that show how each system holds together, with a live demo you can try.",
