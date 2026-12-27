@@ -1,0 +1,8 @@
+/*  the logo, 
+    as supplied 
+    outlines for drawing
+    fills for the finished mark */
+export const SLASH_LINE =
+  "M150.114 0.5L124.737 44.46L77.0068 127.13L51.3418 171.59H0.865234L26.2432 127.63L99.6484 0.5H150.114Z";
+export const SLASH_FILL = "M150.98 0L51.63 172.09H0L99.36 0Z";
+export const A_FILL = "M353.58 172.09H250.31L224.5 127.38H276.14L228.41 44.71L154.87 172.09H103.24L202.6 0H254.23Z";
