@@ -28,14 +28,13 @@ export const placeKey = (l: { key: string; pathname: string; hash: string }) =>
 export function forgetPlace() {
   const store = "react-router-scroll-positions";
   try {
-    if ((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type !== "navigate")
-      return;
-    const places = Object.entries(JSON.parse(sessionStorage.getItem(store) ?? "{}")),
-      here = location.pathname + location.hash;
-    sessionStorage.setItem(
-      store,
-      JSON.stringify(Object.fromEntries(places.filter(([k]) => !(k.startsWith("first:") && here.endsWith(k.slice(6))))))
-    );
+    const load = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (load?.type !== "navigate" && load?.type !== "reload") return;
+    const places = Object.entries(JSON.parse(sessionStorage.getItem(store) ?? "{}"));
+    const here = location.pathname + location.hash;
+    const entry = load.type === "reload" ? (history.state as { key?: string } | null)?.key : undefined;
+    const kept = places.filter(([k]) => k !== entry && !(k.startsWith("first:") && here.endsWith(k.slice(6))));
+    sessionStorage.setItem(store, JSON.stringify(Object.fromEntries(kept)));
   } catch {
     /* storage may be blocked; nothing depends on it */
   }

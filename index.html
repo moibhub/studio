@@ -15,6 +15,10 @@
       (function () {
         var d = document.documentElement,
           c = d.classList;
+        if ((performance.getEntriesByType("navigation")[0] || {}).type === "reload") {
+          history.scrollRestoration = "manual";
+          if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        }
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
           c.add("motion");
           window.__fallback = setTimeout(function () {
@@ -26,8 +30,8 @@
         } catch (e) {}
       })();
     </script>
-    <noscript
-      ><style>
+    <noscript>
+      <style>
         .menu-btn,
         .wall-io form,
         .answer,
@@ -35,19 +39,23 @@
         #copyMail {
           display: none !important;
         }
+
         .wall-box.live {
           height: auto !important;
         }
+
         .wall-box.live svg {
           display: block !important;
         }
+
         .wall-box.live canvas {
           display: none !important;
         }
-      </style></noscript
-    >
+      </style>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </head>
+
   <body>
     <div id="root"><!--app--></div>
   </body>
