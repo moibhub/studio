@@ -118,7 +118,7 @@ const content: Content = {
         name: "React",
         use: "This site, in TypeScript, and the front end of interiorDesign",
         proof: "The source of this site",
-        href: "https://github.com/moibhub/portfolio"
+        href: "https://github.com/moibhub/studio"
       },
       {
         name: "Django",
