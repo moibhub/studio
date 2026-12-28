@@ -424,7 +424,7 @@ a.brand img {
   display: block;
   padding-right: 0.9em;
   font-weight: 600;
-  font-size: clamp(2.7rem, min(13vw, 12.6vh), 9.5rem);
+  font-size: clamp(2.2rem, min(13vw, 10.6vh), 9.5rem);
   line-height: 1.04;
   letter-spacing: -0.045em;
   text-decoration: none;
@@ -2097,5 +2097,61 @@ td code {
   100% {
     transform: skewX(-30deg);
     opacity: 1;
+  }
+}
+
+/* services */
+.offers {
+  margin-top: clamp(48px, 7vw, 110px);
+}
+.offers > li {
+  display: grid;
+  gap: 20px clamp(40px, 6vw, 96px);
+  padding: clamp(36px, 4.5vw, 72px) 0;
+  border-top: 1px solid var(--line-l);
+}
+.offers > li:last-child {
+  padding-bottom: 0;
+}
+.offers h3 {
+  font-size: clamp(2.2rem, 4.6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 10ch;
+}
+.offers p {
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  max-width: 34ch;
+}
+.offers ul {
+  display: grid;
+  gap: 6px;
+  margin: 24px 0 20px;
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--soft-l);
+}
+
+.paths {
+  display: grid;
+  gap: 40px clamp(40px, 6vw, 96px);
+  margin-top: clamp(36px, 4vw, 64px);
+}
+.paths h3 {
+  font-size: clamp(1.6rem, 2.3vw, 2.3rem);
+  letter-spacing: -0.02em;
+}
+.paths p {
+  margin: 10px 0 22px;
+  max-width: 38ch;
+  font-size: 1.15rem;
+  font-weight: 300;
+}
+@media (min-width: 900px) {
+  .offers > li {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .paths {
+    grid-template-columns: repeat(2, minmax(0, 26rem));
   }
 }

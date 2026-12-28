@@ -161,8 +161,8 @@ export function WallSection() {
             <Words>Plan your home floor by floor, with rules that hold.</Words>
           </h2>
           <p className="lead" data-in>
-            Set your family's needs, outline your space, place doors and windows, and save versions as you go. Two
-            openings can never overlap on the same wall, because the database itself enforces it.
+            I'm building interiorDesign to plan a home: set your family's needs, outline the space, place doors,
+            windows, furniture and lighting.
           </p>
         </div>
         <div className="wall-box live">

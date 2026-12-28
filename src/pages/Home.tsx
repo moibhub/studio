@@ -8,7 +8,7 @@ import { vars } from "../lib/css.ts";
 import { WallSection } from "./WallSection.tsx";
 import { Work } from "./Work.tsx";
 
-const { profile: P, stack, learning } = content;
+const { profile: P, services, stack, learning } = content;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const readable = (d: string) => {
   const [y, m, day] = d.split("-");
@@ -45,8 +45,8 @@ const Hero = () => (
               <Slash />
               See the work
             </SiteLink>
-            <SiteLink className="ax-btn is-ghost" to={P.github}>
-              Read the code
+            <SiteLink className="ax-btn is-ghost" to="#contact">
+              Work with me
             </SiteLink>
           </div>
         </div>
@@ -86,6 +86,35 @@ const Approach = () => (
           <li key={title} data-in style={vars({ "--i": i })}>
             <h3>{title}</h3>
             <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+const Services = () => (
+  <section className="band paper" id="services" data-tone="paper">
+    <div className="wrap">
+      <h2 data-split>
+        <Words>What I can build for you</Words>
+      </h2>
+      <ul className="offers">
+        {services.map((s) => (
+          <li key={s.name} data-in>
+            <h3>{s.name}</h3>
+            <div>
+              <p>{s.text}</p>
+              <ul>
+                {s.gives.map((g) => (
+                  <li key={g}>{g}</li>
+                ))}
+              </ul>
+              <SiteLink className="link" to={s.href}>
+                <Slash />
+                {s.proof}
+              </SiteLink>
+            </div>
           </li>
         ))}
       </ul>
@@ -158,6 +187,7 @@ export const Home = () => (
     <Approach />
     <WallSection />
     <Work />
+    <Services />
     <Stack />
     <Learning />
   </>

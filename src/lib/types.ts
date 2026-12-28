@@ -44,6 +44,7 @@ export interface Content {
     location: string;
   };
   projects: Project[];
+  services: { name: string; text: string; gives: string[]; proof: string; href: string }[];
   stack: { proven: { name: string; use: string; proof: string; href: string }[]; also: string[] };
   learning: {
     now: { topic: string; why: string }[];

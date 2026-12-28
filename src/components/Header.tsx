@@ -11,6 +11,7 @@ const { profile: P } = content;
 const NAV = [
   ["Work", "/#work"],
   ["Approach", "/#approach"],
+  ["Services", "/#services"],
   ["Stack", "/#stack"],
   ["Learning", "/#learning"],
   ["Contact", "#contact"]

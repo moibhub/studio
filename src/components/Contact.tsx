@@ -7,6 +7,20 @@ import { Slash } from "./Slash.tsx";
 import { Words } from "./Words.tsx";
 
 const { profile: P } = content;
+const PATHS = [
+  {
+    title: "Have a project in mind?",
+    text: "Tell me what you’re building and where it stands. I’ll tell you how I can help.",
+    action: "Start a project",
+    subject: "A project for you"
+  },
+  {
+    title: "Hiring a developer?",
+    text: "I’m open to software roles on teams that care how things are built.",
+    action: "Discuss a role",
+    subject: "A role for you"
+  }
+];
 
 function CopyEmail() {
   const mail = useRef<HTMLAnchorElement>(null),
@@ -32,7 +46,7 @@ function CopyEmail() {
         </a>
       </p>
       <div className="cta" data-in style={vars({ "--i": 2 })}>
-        <button className="ax-btn" id="copyMail" type="button" onClick={() => void copy()}>
+        <button className="ax-btn is-ghost" id="copyMail" type="button" onClick={() => void copy()}>
           <Slash />
           Copy email
         </button>
@@ -52,9 +66,18 @@ export function Contact() {
         <h2 data-split>
           <Words>Bring me the hard problem.</Words>
         </h2>
-        <p className="lead" data-in>
-          I’m open to software engineering roles and to work that has to last. Email is the fastest way to reach me.
-        </p>
+        <ul className="paths">
+          {PATHS.map((p, i) => (
+            <li key={p.title} data-in style={vars({ "--i": i })}>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <a className="ax-btn" href={`mailto:${P.email}?subject=${encodeURIComponent(p.subject)}`}>
+                <Slash />
+                {p.action}
+              </a>
+            </li>
+          ))}
+        </ul>
         <CopyEmail />
         <div className="ways">
           {(

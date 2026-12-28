@@ -21,7 +21,7 @@ const content: Content = {
     role: "Software Developer",
     headline: ["Everything I build", "leans forward."],
     statement:
-      "The angle in my logo is the angle I’m climbing at: a software developer aiming at the engineering teams whose code the world runs on.",
+      "I build web applications with Go, PostgreSQL and React. The angle in my logo is the angle I’m climbing at..",
     focus: ["Go", "PostgreSQL", "React"],
     email: "modtherabdalhag@gmail.com",
     github: "https://github.com/moibhub",
@@ -101,6 +101,31 @@ const content: Content = {
     }
   ],
 
+  /*SERVICES*/
+  services: [
+    {
+      name: "Web interfaces",
+      text: "Pages and web apps that work on any phone and stay easy to change after launch.",
+      gives: ["Responsive pages and apps in React and TypeScript", "Components you can reuse", "Connected to your API"],
+      proof: "This site is one. Read its source",
+      href: "https://ashreasust.netlify.app/"
+    },
+    {
+      name: "APIs and databases",
+      text: "The part nobody sees: where the rules live, who may do what, and what the system refuses.",
+      gives: ["REST APIs", "Accounts and permissions", "Database design in PostgreSQL"],
+      proof: "Try to break the rule on the wall",
+      href: "/#proof"
+    },
+    {
+      name: "Systems for small businesses",
+      text: "What you have and what changed, in one place instead of a notebook and three spreadsheets.",
+      gives: ["Stock and records", "A history of every change", "Shaped around how you already work"],
+      proof: "Run a small shop in your browser",
+      href: "/inventory#try"
+    }
+  ],
+
   /* ------------------------------------------------------------------- STACK
      Every row points at something a reader can check. No proof, no row:
      put the name in `also` until there is one.
@@ -110,10 +135,15 @@ const content: Content = {
       {
         name: "PostgreSQL",
         use: "Schema design, constraints and reversible migrations",
-        proof: "interiorDesign, the decisions",
-        href: "/interior-design#decisions"
+        proof: "interiorDesign, the rules so far",
+        href: "/interior-design"
       },
-      { name: "Go", use: "The backend of interiorDesign", proof: "interiorDesign", href: "/interior-design" },
+      {
+        name: "Go",
+        use: "The backend of interiorDesign",
+        proof: "interiorDesign, in progress",
+        href: "/interior-design"
+      },
       {
         name: "React",
         use: "This site, in TypeScript, and the front end of interiorDesign",
