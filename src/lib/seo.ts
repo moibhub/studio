@@ -53,7 +53,15 @@ function graph(h: Head) {
   };
   const [first, ...rest] = P.name.split(" ");
   const nodes: object[] = [
-    { "@type": "WebSite", ...website, url: site.url, name: P.name, inLanguage: "en", publisher: person },
+    {
+  "@type": "WebSite",
+  ...website,
+  url: site.url,
+  name: P.name,
+  alternateName: [...P.alsoKnownAs, new URL(site.url).hostname],
+  inLanguage: "en",
+  publisher: person
+},
     {
       "@type": "Person",
       ...person,
