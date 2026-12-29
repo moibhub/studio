@@ -11,7 +11,7 @@ const content: Content = {
     title: "Modther Abdalhag",
     description:
       "Modther Abdalhag is a software developer working with Go, PostgreSQL and React. Case studies that show how each system holds together, with a live demo you can try.",
-    updated: "2026-12-29", // change it when you change the site; search engines read it
+    updated: "2026-12-29T18:00:00+04:00",
     googleVerification: "" // the code Search Console gives you, only the part inside content="…"
   },
 
