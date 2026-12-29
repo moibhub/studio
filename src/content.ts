@@ -11,13 +11,13 @@ const content: Content = {
     title: "Modther Abdalhag",
     description:
       "Modther Abdalhag is a software developer working with Go, PostgreSQL and React. Case studies that show how each system holds together, with a live demo you can try.",
-    updated: "2026-12-27", // change it when you change the site; search engines read it
+    updated: "2026-12-29", // change it when you change the site; search engines read it
     googleVerification: "" // the code Search Console gives you, only the part inside content="…"
   },
 
   profile: {
     name: "Modther Abdalhag",
-    alsoKnownAs: ["moibhub"], // other spellings people may search, such as your name in Arabic
+    alsoKnownAs: ["moibhub", "مدثر عبدالحق"],
     role: "Software Developer",
     headline: ["Everything I build", "leans forward."],
     statement:
@@ -27,7 +27,7 @@ const content: Content = {
     github: "https://github.com/moibhub",
     linkedin: "https://www.linkedin.com/in/moibhub/",
     resume: "https://drive.google.com/file/d/1QlCkNDIhbavgdXk18jDW9_OnVYAkMIdU/view?usp=sharing",
-    location: "" // "City, Country". Empty hides it.
+    location: ""
   },
 
   /* ---------------------------------------------------------------- PROJECTS
